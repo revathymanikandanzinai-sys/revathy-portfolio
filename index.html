@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revathy CK · SEO Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #1a6b4b;
+    --green-light: #e8f3ef;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e8e8e8;
+    --white: #ffffff;
+    --off-white: #fafafa;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 13px;
+    font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5vw 80px;
+    position: relative;
+  }
+  .hero-inner { max-width: 820px; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: clamp(52px, 8vw, 88px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero-desc {
+    font-size: 17px; color: var(--muted); max-width: 560px;
+    line-height: 1.75; margin-bottom: 44px;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 600; color: var(--text); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: white;
+    padding: 14px 32px; text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: opacity 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 14px 32px; text-decoration: none;
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: border-color 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-line {
+    position: absolute; right: 5vw; top: 50%;
+    width: 1px; height: 160px; background: var(--border);
+    transform: translateY(-50%);
+  }
+
+  /* SECTION STRUCTURE */
+  section { padding: 100px 5vw; }
+  section:nth-child(even) { background: var(--off-white); }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 300;
+    line-height: 1.2; margin-bottom: 60px;
+    color: var(--text);
+  }
+  .section-title strong { font-weight: 600; }
+
+  /* RESULTS BAND */
+  .results-band {
+    background: var(--green); color: white;
+    padding: 72px 5vw;
+  }
+  .results-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 48px;
+  }
+  .result-item { text-align: center; }
+  .result-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 600; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .result-desc { font-size: 13px; opacity: 0.8; line-height: 1.5; letter-spacing: 0.02em; }
+
+  /* CASE STUDIES */
+  .cases { max-width: 960px; }
+  .case-item {
+    border-top: 1px solid var(--border);
+    padding: 56px 0;
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .case-item:last-child { border-bottom: 1px solid var(--border); }
+  .case-meta {}
+  .case-client {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; margin-bottom: 8px;
+  }
+  .case-industry {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .case-numbers { display: flex; flex-direction: column; gap: 12px; }
+  .case-metric {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .case-metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; color: var(--green);
+  }
+  .case-metric-label { font-size: 13px; color: var(--muted); }
+  .case-body {}
+  .case-challenge {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  }
+  .case-body p { color: var(--muted); margin-bottom: 20px; font-size: 14.5px; line-height: 1.8; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; border: 1px solid var(--border);
+    padding: 5px 12px; color: var(--muted);
+  }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 860px;
+  }
+  .tool-item {
+    background: var(--white); padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .tool-name { font-weight: 500; font-size: 14px; }
+  .tool-use { font-size: 12.5px; color: var(--muted); }
+  .tool-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); margin-bottom: 8px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  .service-card {
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+  }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; color: var(--border);
+    margin-bottom: 20px; line-height: 1;
+  }
+  .service-title { font-weight: 500; font-size: 15px; margin-bottom: 12px; }
+  .service-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; max-width: 860px;
+  }
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .contact-left p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 32px; }
+  .contact-detail { display: flex; flex-direction: column; gap: 16px; }
+  .contact-row { display: flex; flex-direction: column; gap: 2px; }
+  .contact-row span:first-child { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .contact-row a, .contact-row span:last-child {
+    font-size: 14px; color: var(--text); text-decoration: none;
+  }
+  .contact-row a:hover { color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .case-item { grid-template-columns: 1fr; gap: 32px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-line { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Revathy CK</a>
+  <ul class="nav-links">
+    <li><a href="#results">Results</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#services">Expertise</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="hero-tag">SEO Analyst · 1.5 Years Experience</span>
+    <h1>Organic growth<br>through <em>data-driven</em><br>SEO strategy</h1>
+    <p class="hero-desc">I help healthcare, real estate, and B2B brands rank higher, attract qualified traffic, and convert more customers through targeted on-page, technical, and content SEO.</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">15.5K</span>
+        <span class="stat-label">Clicks in 6 months</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2.63M</span>
+        <span class="stat-label">Impressions delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Active clients</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Top 5</span>
+        <span class="stat-label">Keyword positions achieved</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#cases" class="btn-primary">View Case Studies</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- RESULTS BAND -->
+<div class="results-band" id="results">
+  <div class="results-grid">
+    <div class="result-item">
+      <div class="result-num">+123%</div>
+      <div class="result-desc">Click growth in 6 months<br>(6.93K → 15.5K)</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">+135%</div>
+      <div class="result-desc">Impression growth<br>(1.12M → 2.63M)</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">Top 5</div>
+      <div class="result-desc">Keyword positions recovered<br>from 10–15 range</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">4</div>
+      <div class="result-desc">UAE & India clients<br>Healthcare · Real Estate</div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="cases fade-in">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Selected <strong>Case Studies</strong></h2>
+
+    <!-- Case 1 -->
+    <div class="case-item">
+      <div class="case-meta">
+        <div class="case-client">Arabian Business Center</div>
+        <div class="case-industry">Real Estate · Dubai, UAE</div>
+        <div class="case-numbers">
+          <div class="case-metric">
+            <span class="case-metric-val">+123%</span>
+            <span class="case-metric-label">click growth</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">2.63M</span>
+            <span class="case-metric-label">total impressions</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">Aug 2025</span>
+            <span class="case-metric-label">project start</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge">The Challenge</p>
+        <p>The website had limited organic visibility in a competitive Dubai real estate market. Traffic was stagnant and keyword rankings were spread too thin with no clear topical authority.</p>
+        <p class="case-challenge">What I Did</p>
+        <p>Conducted a full technical audit using Screaming Frog to resolve crawl issues. Performed deep keyword research through SEMrush and Google Keyword Planner to identify commercial intent terms. Restructured on-page elements, improved internal linking architecture, and produced question-based blog content targeting "how to" and "why" queries relevant to business centre searches in Dubai.</p>
+        <p class="case-challenge">Results (6 months)</p>
+        <p>Total clicks grew from 6,930 to 15,500 (+123%). Total impressions increased from 1.12M to 2.63M (+135%). Average position improved meaningfully across target keywords.</p>
+        <div class="case-tags">
+          <span class="tag">On-Page SEO</span>
+          <span class="tag">Technical Audit</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Keyword Research</span>
+          <span class="tag">Internal Linking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-item">
+      <div class="case-meta">
+        <div class="case-client">Ascent ENT Specialty Center</div>
+        <div class="case-industry">Healthcare · Dubai, UAE</div>
+        <div class="case-numbers">
+          <div class="case-metric">
+            <span class="case-metric-val">Top 5</span>
+            <span class="case-metric-label">positions achieved</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">↑</span>
+            <span class="case-metric-label">appointment conversions</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">Pos 15→</span>
+            <span class="case-metric-label">recovered to page 1</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge">The Challenge</p>
+        <p>In May 2024, the site experienced a significant ranking drop across its most commercially valuable keywords. Several terms that had been performing well fell to positions 10–15, directly impacting appointment bookings.</p>
+        <p class="case-challenge">What I Did</p>
+        <p>Identified 15–20 target keywords sitting at positions 5–15 that had strong conversion potential. Rather than spreading effort broadly, I focused specifically on these underperformers. Re-conducted keyword research on each, found semantically related variations, and updated meta titles, descriptions, and H-tags. Refreshed blog content targeting question-based queries (how to, why, what). Optimised the lead consultant's doctor profile for E-E-A-T signals — adding credential detail, specialisations, and structured data markup.</p>
+        <p class="case-challenge">Results</p>
+        <p>Target keywords recovered to Page 1 and moved into the top 5 positions. This directly correlated with an increase in appointment enquiry conversions, the primary business goal of the site.</p>
+        <div class="case-tags">
+          <span class="tag">Ranking Recovery</span>
+          <span class="tag">E-E-A-T</span>
+          <span class="tag">Doctor Profile SEO</span>
+          <span class="tag">Blog Optimisation</span>
+          <span class="tag">Schema Markup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-item">
+      <div class="case-meta">
+        <div class="case-client">Ascent Hospital Kerala</div>
+        <div class="case-industry">Healthcare · India</div>
+        <div class="case-numbers">
+          <div class="case-metric">
+            <span class="case-metric-val">Local</span>
+            <span class="case-metric-label">SEO focus</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">↑</span>
+            <span class="case-metric-label">organic visibility</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge">The Scope</p>
+        <p>Ongoing on-page and content SEO to improve organic search visibility for a multi-specialty hospital in Kerala targeting local patients searching for specialist care.</p>
+        <p class="case-challenge">What I Did</p>
+        <p>Keyword research focused on local intent queries (specialty + location combinations). Optimised service pages with geo-relevant content and local schema markup. Created and optimised blog content around common patient queries identified through SEMrush People Also Ask and Google Trends for the Kerala healthcare market.</p>
+        <div class="case-tags">
+          <span class="tag">Local SEO</span>
+          <span class="tag">Content Optimisation</span>
+          <span class="tag">Healthcare SEO</span>
+          <span class="tag">Schema</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES / EXPERTISE -->
+<section id="services" style="background: var(--off-white);">
+  <p class="section-label fade-in">Expertise</p>
+  <h2 class="section-title fade-in">What I <strong>do best</strong></h2>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">On-Page SEO</div>
+      <div class="service-desc">Title tags, meta descriptions, header structure, internal linking, and content alignment to search intent — optimised for both users and crawlers.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Keyword Research</div>
+      <div class="service-desc">Identifying high-opportunity, intent-matched keywords using SEMrush, Ubersuggest, Keyword Planner, and Google Trends — including People Also Ask and question-based content gaps.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Technical SEO</div>
+      <div class="service-desc">Full-site audits via Screaming Frog — crawl errors, duplicate content, broken links, canonical issues, page speed, and mobile usability fixes.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Content Strategy</div>
+      <div class="service-desc">Blog planning, question-based content targeting, and editorial calendars built around organic demand — with direct impact on ranking and conversions.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">Healthcare SEO</div>
+      <div class="service-desc">Specialist experience in YMYL healthcare content — doctor profile optimisation, E-E-A-T signals, local SEO for clinics, and patient-intent keyword mapping.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Performance Reporting</div>
+      <div class="service-desc">Weekly tracking via Google Search Console, Analytics, and True Ranker — with clear reporting on rankings, impressions, click growth, and conversion impact.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <p class="section-label fade-in">Stack</p>
+  <h2 class="section-title fade-in">Tools I <strong>work with</strong></h2>
+  <div class="tools-grid fade-in">
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">SEMrush</div>
+      <div class="tool-use">Keyword research, competitor analysis, content gaps, PAA</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Screaming Frog</div>
+      <div class="tool-use">Technical audits, crawl analysis, broken links</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Google Search Console</div>
+      <div class="tool-use">Impressions, clicks, indexing, search performance</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Google Analytics</div>
+      <div class="tool-use">Traffic analysis, user behaviour, conversions</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Google Keyword Planner</div>
+      <div class="tool-use">Search volume, competition, CPC data</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">True Ranker</div>
+      <div class="tool-use">Keyword position tracking & reporting</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Ubersuggest</div>
+      <div class="tool-use">Keyword ideas, domain overview, content suggestions</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Google Trends</div>
+      <div class="tool-use">Seasonal trends, rising queries, geographic demand</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Google Alerts</div>
+      <div class="tool-use">Brand monitoring, competitor news, link opportunities</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">WordPress</div>
+      <div class="tool-use">CMS management, content publishing, on-page edits</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">AI SEO Tools</div>
+      <div class="tool-use">Content optimisation, brief generation, clustering</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-dot"></div>
+      <div class="tool-name">Canva</div>
+      <div class="tool-use">Basic creatives for content & social SEO assets</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--off-white);">
+  <div class="contact-inner fade-in">
+    <div class="contact-left">
+      <h2>Let's work<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--green)">together</em></h2>
+      <p>I'm currently open to new opportunities — full-time SEO roles, freelance projects, or consulting engagements across healthcare, real estate, and B2B industries.</p>
+      <a href="mailto:revathyck@gmail.com" class="btn-primary">Send a Message</a>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-row">
+        <span>Email</span>
+        <a href="mailto:revathyck@gmail.com">revathyck@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span>Phone</span>
+        <span>+91 8754043445</span>
+      </div>
+      <div class="contact-row">
+        <span>Location</span>
+        <span>Chennai, India — Open to Remote & UAE</span>
+      </div>
+      <div class="contact-row">
+        <span>LinkedIn</span>
+        <a href="https://www.linkedin.com/in/revathy-ck-seo-analyst" target="_blank">linkedin.com/in/revathy-ck-seo-analyst</a>
+      </div>
+      <div class="contact-row">
+        <span>Availability</span>
+        <span style="color:var(--green);font-weight:500">● Open to opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Revathy CK · SEO Analyst</p>
+  <p style="color:var(--muted)">Chennai, India · Open to Remote</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
